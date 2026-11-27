@@ -1,0 +1,15 @@
+{
+  "name": "Resolute Beauty Spa",
+  "short_name": "Resolute",
+  "description": "Book nails, lashes, massage and makeup at Resolute Beauty Spa, Newlands, Pretoria.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf6f1",
+  "theme_color": "#fbf6f1",
+  "icons": [
+    { "src": "img/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

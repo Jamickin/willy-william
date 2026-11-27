@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Book an appointment | Resolute Beauty Spa</title>
+  <meta name="description" content="Book nails, lashes, massage or makeup at Resolute Beauty Spa in Newlands, Pretoria. Choose a treatment and time, then send your booking on WhatsApp.">
+  <meta name="theme-color" content="#fbf6f1">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Book at Resolute Beauty Spa">
+  <meta property="og:description" content="Choose your treatment, pick a time and send your booking on WhatsApp. It takes less than a minute.">
+  <meta property="og:image" content="img/og-image.jpg">
+  <meta property="og:locale" content="en_ZA">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/pinyon-script-R.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script src="js/data.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/book.js" defer></script>
+</head>
+<body class="book-page">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-lotus" viewBox="0 0 24 24"><path d="M12 4.5c2 2.1 3 4.4 3 6.9 0 2.6-1 4.8-3 6.6-2-1.8-3-4-3-6.6 0-2.5 1-4.8 3-6.9z"/><path d="M12 18c-3.7 0-6.9-1.7-8.6-5.1 2.7-.6 5 .1 6.6 1.7"/><path d="M12 18c3.7 0 6.9-1.7 8.6-5.1-2.7-.6-5 .1-6.6 1.7"/><path d="M6.5 20.8h11"/></symbol>
+    <symbol id="i-polish" viewBox="0 0 24 24"><path d="M10 2.5h4v6.2h-4z"/><path d="M7.8 13.2a4.5 4.5 0 0 1 4.2-4.5 4.5 4.5 0 0 1 4.2 4.5v6.3a2 2 0 0 1-2 2H9.8a2 2 0 0 1-2-2z"/><path d="M7.8 15h8.4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 13.5C5 10.2 8.2 8.5 12 8.5s7 1.7 9.5 5c-2.5 3.3-5.7 5-9.5 5s-7-1.7-9.5-5z"/><circle cx="12" cy="13.5" r="2.7"/><path d="M12 8.5v-3M7.3 9.6 6 7.4M16.7 9.6 18 7.4M3.9 11.7l-1.5-1.4M20.1 11.7l1.5-1.4"/></symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24"><path d="M13.4 10.6c-1.4-1.4-1.3-3.7.5-5.7 2-2.2 4.8-3 6.7-2.5.5 1.9-.3 4.7-2.5 6.7-2 1.8-4.3 1.9-5.7.5z"/><path d="m13.4 10.6-2.6.9-1.3 1.3 1.7 1.7 1.3-1.3z"/><path d="M9.5 12.8 3 19.3a1.2 1.2 0 0 0 1.7 1.7l6.5-6.5"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.2 3.5h3.1l1.7 4.3-2.2 1.4a11.2 11.2 0 0 0 7 7l1.4-2.2 4.3 1.7v3.1a1.7 1.7 0 0 1-1.8 1.7C10.4 20 4 13.6 3.5 5.3a1.7 1.7 0 0 1 1.7-1.8z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 5h15A1.5 1.5 0 0 1 21 6.5v9.5a1.5 1.5 0 0 1-1.5 1.5H9.5L5 21v-3.5h-.5A1.5 1.5 0 0 1 3 16V6.5A1.5 1.5 0 0 1 4.5 5z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-5v6h-4A1.5 1.5 0 0 1 4 19z"/></symbol>
+  </svg>
+
+  <header class="book-header">
+    <div class="container">
+      <div class="book-header-row">
+        <button class="icon-btn" id="back-btn" type="button" aria-label="Back">
+          <svg class="icon"><use href="#i-arrow-left"/></svg>
+        </button>
+        <a class="wordmark" href="index.html" aria-label="Resolute Beauty Spa, home"><span class="r">R</span>esolute</a>
+        <a class="icon-btn" href="https://wa.me/27813576861" target="_blank" rel="noopener" aria-label="Need help? Chat with us on WhatsApp">
+          <svg class="icon icon-fill wa-icon"><use href="#i-whatsapp"/></svg>
+        </a>
+      </div>
+      <div id="progress-wrap">
+        <div class="progress-label"><strong id="step-name">Choose treatments</strong><span id="step-count">Step 1 of 4</span></div>
+        <div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="book-main" id="main">
+    <noscript>
+      <p class="empty-note">Online booking needs JavaScript. Please <a href="https://wa.me/27813576861">WhatsApp us</a> or call <a href="tel:+27813576861">081 357 6861</a> to book.</p>
+    </noscript>
+
+    <!-- Step 1: treatments -->
+    <section class="book-step" data-step="1" aria-labelledby="h1-step1">
+      <h1 id="h1-step1" tabindex="-1">What would you like?</h1>
+      <p class="step-lead">Tap a treatment to add it. You can choose more than one.</p>
+      <div class="chip-row" id="cat-chips" role="group" aria-label="Treatment types"></div>
+      <div id="service-options"></div>
+    </section>
+
+    <!-- Step 2: day and time -->
+    <section class="book-step" data-step="2" aria-labelledby="h1-step2" hidden>
+      <h1 id="h1-step2" tabindex="-1">Pick a day and time</h1>
+      <p class="step-lead" id="duration-lead"></p>
+      <p class="label-sm" id="days-label">Day</p>
+      <div class="days" id="days" role="group" aria-labelledby="days-label"></div>
+      <p class="label-sm" id="times-label">Time</p>
+      <div id="times" role="group" aria-labelledby="times-label"></div>
+    </section>
+
+    <!-- Step 3: details -->
+    <section class="book-step" data-step="3" aria-labelledby="h1-step3" hidden>
+      <h1 id="h1-step3" tabindex="-1">Your details</h1>
+      <p class="step-lead">So we know who is coming and can confirm your booking.</p>
+      <form id="details-form" novalidate>
+        <div class="field" id="field-name">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required aria-describedby="e-name">
+          <p class="error" id="e-name">Please enter your name.</p>
+        </div>
+        <div class="field" id="field-phone">
+          <label for="f-phone">Cellphone number</label>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 072 123 4567" enterkeyhint="next" required aria-describedby="h-phone e-phone">
+          <span class="hint" id="h-phone">Your WhatsApp number, if you have one.</span>
+          <p class="error" id="e-phone">Please enter a 10-digit number, like 072 123 4567.</p>
+        </div>
+        <div class="field">
+          <label for="f-note">Anything we should know? <span class="optional">(optional)</span></label>
+          <textarea id="f-note" name="note" rows="3" placeholder="e.g. nail colour, allergies, first visit"></textarea>
+        </div>
+        <label class="check"><input type="checkbox" id="f-remember" checked> Remember my details on this phone for next time</label>
+        <button type="submit" hidden></button>
+      </form>
+    </section>
+
+    <!-- Step 4: review -->
+    <section class="book-step" data-step="4" aria-labelledby="h1-step4" hidden>
+      <h1 id="h1-step4" tabindex="-1">Check and send</h1>
+      <p class="step-lead">Make sure everything looks right.</p>
+      <div id="review"></div>
+      <div class="notice">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+        <p>Tap <strong>Send booking on WhatsApp</strong> and WhatsApp opens with your booking already typed out. Just press send. Your appointment is confirmed once we reply.</p>
+      </div>
+      <p class="alt-link">No WhatsApp? <a id="send-sms" href="#">Send it by SMS</a> or <a href="tel:+27813576861">call 081 357 6861</a>.</p>
+    </section>
+
+    <!-- Step 5: sent -->
+    <section class="book-step success" data-step="5" aria-labelledby="h1-step5" hidden>
+      <div class="success-badge"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div>
+      <h1 id="h1-step5" tabindex="-1">Booking request sent</h1>
+      <p class="step-lead">Thank you! We will reply on WhatsApp to confirm your appointment.</p>
+      <span class="ref">Reference <strong id="success-ref"></strong></span>
+      <div id="success-summary"></div>
+      <ul class="next-steps">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>Keep an eye on WhatsApp. We usually reply within opening hours.</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Please arrive 5 minutes early so you can relax before your treatment.</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>Need to change something? Just reply in the same WhatsApp chat.</span></li>
+      </ul>
+      <div class="success-actions">
+        <a class="btn btn-primary" id="gcal-link" href="#" target="_blank" rel="noopener">
+          <svg class="icon"><use href="#i-calendar"/></svg>
+          Add to my calendar
+        </a>
+        <button class="btn btn-outline" id="book-another" type="button">
+          <svg class="icon"><use href="#i-plus"/></svg>
+          Book something else
+        </button>
+        <a class="btn btn-ghost" href="index.html">
+          <svg class="icon"><use href="#i-home"/></svg>
+          Back to home
+        </a>
+      </div>
+      <p class="alt-link">WhatsApp didn't open? <a id="resend-wa" href="#" target="_blank" rel="noopener">Try again</a></p>
+    </section>
+  </main>
+
+  <div class="action-bar" id="action-bar">
+    <div class="action-inner">
+      <div class="action-summary" id="action-summary" aria-live="polite">
+        <span class="top" id="sum-top"></span>
+        <span class="bottom" id="sum-bottom"></span>
+      </div>
+      <button class="btn btn-primary" id="next-btn" type="button">
+        <span id="next-label">Next</span>
+        <svg class="icon"><use href="#i-arrow-right"/></svg>
+      </button>
+      <a class="btn btn-primary btn-block" id="send-wa" href="#" target="_blank" rel="noopener" hidden>
+        <svg class="icon icon-fill"><use href="#i-whatsapp"/></svg>
+        Send booking on WhatsApp
+      </a>
+    </div>
+  </div>
+</body>
+</html>
