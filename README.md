@@ -60,16 +60,19 @@ python3 -m http.server 8000
 
 ## Hosting
 
-It's a static site, so any host works: Netlify, Cloudflare Pages or GitHub Pages (all have
-free plans), or any South African cPanel host. Upload the whole folder; `index.html` is the
-entry point.
+It's a static site, hosted on Netlify (step by step in **[HANDOFF.md](HANDOFF.md)**).
+
+`node scripts/build.js` copies only the public files into `dist/`, which is what gets
+published. `docs/`, `assets/` and this README stay private. While it's a demo the build
+also adds a `noindex` header, and on Netlify it turns the link-preview image into a full
+URL. `netlify.toml` runs this build automatically when the GitHub repo is linked.
 
 ## Before going live
 
 - [ ] Real treatments, prices and durations in `js/data.js`, then `samplePrices: false`
 - [ ] Confirm opening hours (the demo assumes Mon to Fri 9 to 6, Sat 9 to 4, Sun closed)
-- [ ] Domain name, then change `og:image` in both HTML files to a full `https://` URL so
-      WhatsApp link previews show the photo
+- [ ] Domain added in Netlify (link previews pick it up automatically)
+- [ ] Set `INDEX=1` in Netlify's environment variables so Google can list the site
 - [ ] Test a real booking on William's phone
 - [ ] Optional: Google Business Profile pointing to the site
 
@@ -87,6 +90,9 @@ fonts/                Cormorant Garamond, Jost, Pinyon Script "R" (SIL Open Font
 img/                  Web-optimised photos (WebP + JPEG) and app icons
 assets/images/        Original photos from William
 assets/brand/         Original poster (source of the colours and logo style)
+scripts/build.js      Builds the public site into dist/ (used by Netlify)
+netlify.toml          Netlify build and cache settings
+HANDOFF.md            How to deploy, what to send William, next steps
 docs/requirements.md  What we know, open questions, phase 2 options
 ```
 

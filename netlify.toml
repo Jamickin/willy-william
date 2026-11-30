@@ -1,0 +1,15 @@
+# Netlify settings. If the GitHub repo is linked to Netlify, every push builds
+# with this. Locally: node scripts/build.js (see HANDOFF.md).
+[build]
+  command = "node scripts/build.js"
+  publish = "dist"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
