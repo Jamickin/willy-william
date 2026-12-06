@@ -32,6 +32,7 @@
       note: '',
       remember: true,
       ref: null,
+      loggedRef: null,
       sentAt: null
     };
   }
@@ -165,6 +166,33 @@
   function makeRef() {
     var d = new Date();
     return 'RB' + R.pad(d.getDate()) + R.pad(d.getMonth() + 1) + '-' + Math.floor(1000 + Math.random() * 9000);
+  }
+
+  /* ---------- Booking log (Google Sheet, see scripts/bookings-sheet.gs) ---------- */
+  // Fire-and-forget: it must never slow down or block opening WhatsApp.
+  function logBooking(channel) {
+    if (!SPA.bookingSheetUrl || state.loggedRef === state.ref) return;
+    var t = totals();
+    var body = JSON.stringify({
+      ref: state.ref,
+      name: state.name.trim(),
+      phone: formatPhone(normalizePhone(state.phone) || state.phone),
+      treatments: selected().map(function (s) { return s.name; }).join(', '),
+      date: state.date,
+      time: R.formatTime(state.time),
+      duration: R.formatDuration(t.mins),
+      total: R.formatPrice(t.price),
+      note: state.note.trim(),
+      channel: channel
+    });
+    try {
+      // sendBeacon survives the page going to the background when WhatsApp opens.
+      var blob = new Blob([body], { type: 'text/plain' });
+      if (!(navigator.sendBeacon && navigator.sendBeacon(SPA.bookingSheetUrl, blob))) {
+        fetch(SPA.bookingSheetUrl, { method: 'POST', mode: 'no-cors', keepalive: true, body: body });
+      }
+      state.loggedRef = state.ref;
+    } catch (e) { /* the WhatsApp message is still the booking */ }
   }
 
   /* ---------- Rendering ---------- */
@@ -476,12 +504,14 @@
   /* Send */
   $('send-wa').addEventListener('click', function () {
     state.sentAt = Date.now();
+    logBooking('WhatsApp');
     save();
     // WhatsApp opens in a new tab/app; show the confirmation screen here.
     setTimeout(function () { go(5); }, 350);
   });
   $('send-sms').addEventListener('click', function () {
     state.sentAt = Date.now();
+    logBooking('SMS');
     save();
     setTimeout(function () { go(5); }, 600);
   });

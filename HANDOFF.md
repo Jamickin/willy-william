@@ -80,7 +80,37 @@ the name is taken, rebuild with the address you got and deploy again.
 > treatment takes, and your opening hours. Then I'll finish it, set up the domain and
 > hand it over for the remaining R1 500.
 
-## 4. After the deposit: finishing and going live
+## 4. Booking list for William (Google Sheet)
+
+Every booking is also written as a row in a Google Sheet when the client taps
+"Send booking". That Sheet is William's admin page: he opens it in the Google Sheets
+app on his phone, and sets **Status** (New / Confirmed / Done / No-show / Cancelled).
+It's off until `bookingSheetUrl` in `js/data.js` is filled in.
+
+1. Signed in as **William** (or a Google account he can see), create a new Google Sheet,
+   e.g. "Resolute bookings".
+2. **Extensions → Apps Script**. Delete what's there and paste all of
+   `scripts/bookings-sheet.gs`. Save.
+3. In the function dropdown pick **`setup`** and click **Run**. Google asks for permission
+   ("unverified app", because it's your own script: *Advanced → Go to … → Allow*).
+   A **Bookings** tab with headers appears.
+4. **Deploy → New deployment → ⚙ Web app**. Execute as **Me**, Who has access
+   **Anyone**. Deploy and copy the **Web app URL** (ends in `/exec`).
+5. Paste it into `js/data.js`: `bookingSheetUrl: 'https://script.google.com/macros/s/…/exec'`,
+   commit and push (Netlify redeploys).
+6. Test: make a booking on the live site and tap send. A row should appear within a
+   few seconds.
+
+Good to know:
+- A row means the client **tapped send**, not that they actually sent the WhatsApp. New
+  rows with no WhatsApp from that person are drop-offs worth a follow-up call.
+- The same booking is only added once (by Ref), even if they tap send twice.
+- If you change the script later, use **Deploy → Manage deployments → Edit → New
+  version**, so the URL stays the same.
+- The URL is public in the site's code, so anyone could post junk to it. The script
+  only accepts rows with a valid booking Ref; fine for a small spa.
+
+## 5. After the deposit: finishing and going live
 
 1. Get the answers in `docs/requirements.md` (real menu, hours, staff, deposit policy).
 2. Put the real menu and hours in **`js/data.js`** and set `samplePrices: false`.

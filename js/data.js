@@ -17,6 +17,10 @@ window.SPA = {
   address: '69 Selma Avenue, Newlands, Pretoria',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=69+Selma+Avenue%2C+Newlands%2C+Pretoria',
 
+  // Booking log: the Google Sheet web app URL (ends in /exec). Every booking
+  // is added there as a row. Leave empty to turn it off. See HANDOFF.md step 4.
+  bookingSheetUrl: '',
+
   // Shows a small "sample prices" note while the menu is still a placeholder.
   samplePrices: true,
 
