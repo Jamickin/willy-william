@@ -85,7 +85,12 @@ the name is taken, rebuild with the address you got and deploy again.
 Every booking is also written as a row in a Google Sheet when the client taps
 "Send booking". That Sheet is William's admin page: he opens it in the Google Sheets
 app on his phone, and sets **Status** (New / Confirmed / Done / No-show / Cancelled).
-It's off until `bookingSheetUrl` in `js/data.js` is filled in.
+**Status (6 Dec 2026): live.** The Sheet is "Resolute Bookings" in James's Google account
+(https://docs.google.com/spreadsheets/d/1IHauJ4vMJS1XiIRraHcUT3yKkRjz9oVGudQl7f5lMqQ/edit),
+its script is deployed and its URL is in `js/data.js`. Still to do: **Share** the Sheet
+with William (his Gmail, Editor) so he can see it in the Sheets app.
+
+To set it up again from scratch (e.g. in William's own account):
 
 1. Signed in as **William** (or a Google account he can see), create a new Google Sheet,
    e.g. "Resolute bookings".

@@ -19,7 +19,7 @@ window.SPA = {
 
   // Booking log: the Google Sheet web app URL (ends in /exec). Every booking
   // is added there as a row. Leave empty to turn it off. See HANDOFF.md step 4.
-  bookingSheetUrl: '',
+  bookingSheetUrl: 'https://script.google.com/macros/s/AKfycbxo3YgQclP3PwjBN5PzB7Y6dOMkJ-siygllSlsUjj0pbklVen0hEmNeaaTu-aoIm4bFBg/exec',
 
   // Shows a small "sample prices" note while the menu is still a placeholder.
   samplePrices: true,

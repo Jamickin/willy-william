@@ -184,7 +184,7 @@
       total: R.formatPrice(t.price),
       note: state.note.trim(),
       channel: channel
-    });
+    }).replace(/\u00a0/g, ' '); // plain spaces, so Sheets reads "10:00 am" as a time
     try {
       // sendBeacon survives the page going to the background when WhatsApp opens.
       var blob = new Blob([body], { type: 'text/plain' });
