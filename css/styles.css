@@ -356,7 +356,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
   display: flex; gap: 10px; align-items: center;
   padding: 12px 16px calc(12px + var(--safe-bottom) + var(--host-badge-h, 0px));
-  background: rgba(255, 253, 251, .97); border-top: 1px solid var(--line);
+  background: var(--paper); border-top: 1px solid var(--line);
   box-shadow: 0 -10px 24px -18px rgba(79, 31, 43, .5);
   transform: translateY(110%); transition: transform .28s ease;
 }
@@ -512,7 +512,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* Action bar */
 .action-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
-  background: rgba(255, 253, 251, .98); border-top: 1px solid var(--line);
+  background: var(--paper); border-top: 1px solid var(--line);
   box-shadow: 0 -10px 24px -18px rgba(79, 31, 43, .5);
   padding: 12px 16px calc(12px + var(--safe-bottom) + var(--host-badge-h, 0px));
 }
