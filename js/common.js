@@ -118,6 +118,30 @@
     });
   }
 
+  /*
+   * Netlify's free plan adds a "Powered by Netlify" badge fixed to the
+   * bottom-right corner, on top of everything. Measure it and lift our bottom
+   * bars above it (CSS uses --host-badge-h), so it never covers Book, Next or
+   * Send. If the badge is ever removed, the height goes back to 0.
+   */
+  function watchHostBadge() {
+    var root = document.documentElement;
+    var watched = null;
+    function update() {
+      var badge = document.getElementById('nl-badge-frame');
+      var h = badge ? Math.ceil(badge.getBoundingClientRect().height) : 0;
+      root.style.setProperty('--host-badge-h', h + 'px');
+      if (badge && badge !== watched && 'ResizeObserver' in window) {
+        watched = badge;
+        new ResizeObserver(update).observe(badge);
+      }
+    }
+    update();
+    if ('MutationObserver' in window) new MutationObserver(update).observe(document.body, { childList: true });
+    window.addEventListener('resize', update);
+  }
+  watchHostBadge();
+
   window.RBS = {
     DAY_NAMES: DAY_NAMES,
     MONTHS: MONTHS,
