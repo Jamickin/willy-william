@@ -4,7 +4,12 @@
 
 - The demo site is finished and tested: home page, treatment menu, and the 4-step
   booking that sends to William's WhatsApp (081 357 6861).
-- Everything is on the branch **`ccr-a2427f87-e091w0`**. It is **not on Netlify yet**.
+- **Live demo: https://resolutespa.netlify.app** (Netlify site `resolutespa`). It's
+  linked to GitHub and builds from the branch **`ccr-a2427f87-e091w0`**, so every push
+  to that branch redeploys in about 15 seconds. Google is kept out (noindex header).
+- Netlify's free plan adds a "Powered by Netlify" badge in the bottom-right corner. The
+  site moves its bottom buttons above it automatically (`js/common.js`); on a paid plan,
+  or if the badge goes away, they drop back down.
 - Treatments, prices and opening hours are **samples** (`js/data.js`). The site shows a
   small "sample prices" note until you turn it off.
 - Netlify is already set up in the repo: `netlify.toml` runs `node scripts/build.js`,
@@ -23,6 +28,8 @@ Already cloned? `git fetch origin` then `git checkout ccr-a2427f87-e091w0`.
 To look at it locally, double-click `index.html`, or run `npx serve .`.
 
 ## 2. Put it on Netlify (pick one)
+
+Already done (option A, site `resolutespa`). Use this section only to set it up again.
 
 > Always deploy the built **`dist/`** folder, never the whole repo folder. The repo
 > contains `docs/requirements.md` (your quote and notes) and the original photos;
